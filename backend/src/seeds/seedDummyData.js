@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 import { connectDatabase } from "../config/db.js";
 import { Laundry } from "../models/Laundry.js";
+import { Query } from "../models/Query.js";
 import { User } from "../models/User.js";
 
 dotenv.config();
@@ -123,6 +124,36 @@ const laundrySeedByStudentId = {
   ],
 };
 
+const querySeedByStudentId = {
+  "240222": [
+    {
+      subject: "Missing white dupatta from ready batch",
+      description:
+        "My latest ready batch shows 2 kurtas, 2 leggings, and 1 dupatta, but the dupatta was not returned at pickup.",
+      status: "Reviewing",
+      laundryIndex: 0,
+    },
+  ],
+  "240223": [
+    {
+      subject: "One formal shirt count mismatch",
+      description:
+        "I submitted 4 formal shirts in the washing batch, but only 3 were visible during the last update.",
+      status: "Open",
+      laundryIndex: 0,
+    },
+  ],
+  "250101": [
+    {
+      subject: "Need recheck for shawl",
+      description:
+        "The shawl from my salwar suit batch looks missing from the ready items shown in the dashboard.",
+      status: "Resolved",
+      laundryIndex: 0,
+    },
+  ],
+};
+
 const hashPassword = async (password) => bcrypt.hash(password, 10);
 
 const upsertUsers = async (users) => {
@@ -176,6 +207,26 @@ const seedLaundry = async (students) => {
   }
 };
 
+const seedQueries = async (students) => {
+  const studentIds = students.map((student) => student._id);
+  await Query.deleteMany({ studentId: { $in: studentIds } });
+
+  for (const student of students) {
+    const laundryEntries = await Laundry.find({ studentId: student._id }).sort({ submittedAt: -1 });
+    const queryEntries = querySeedByStudentId[student.studentId] || [];
+
+    for (const entry of queryEntries) {
+      await Query.create({
+        studentId: student._id,
+        laundryId: laundryEntries[entry.laundryIndex]?._id || null,
+        subject: entry.subject,
+        description: entry.description,
+        status: entry.status,
+      });
+    }
+  }
+};
+
 const seedDummyData = async () => {
   try {
     await connectDatabase();
@@ -183,6 +234,7 @@ const seedDummyData = async () => {
     const admins = await upsertUsers(adminSeed);
     const students = await upsertUsers(studentSeed);
     await seedLaundry(students);
+    await seedQueries(students);
 
     console.log("Dummy admins:");
     admins.forEach((admin) => {
@@ -196,7 +248,7 @@ const seedDummyData = async () => {
       );
     });
 
-    console.log("Dummy laundry data seeded successfully.");
+    console.log("Dummy laundry and query data seeded successfully.");
     process.exit(0);
   } catch (error) {
     console.error("Failed to seed dummy data", error);

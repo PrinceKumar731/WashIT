@@ -11,11 +11,11 @@ export const LaundryTable = ({ entries, showActions = false, onStatusChange, upd
   const statuses = ["Pending", "Washing", "Ready", "Collected"];
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-[24px] border border-slate-200/80 bg-white/92 shadow-[0_10px_30px_rgba(15,23,42,0.05)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/82 dark:shadow-[0_10px_30px_rgba(2,6,23,0.32)]">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-200">
-          <thead className="bg-slate-50">
-            <tr className="text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+          <thead className="bg-slate-50/80 dark:bg-slate-900">
+            <tr className="text-left text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
               <th className="px-5 py-4">Submitted</th>
               <th className="px-5 py-4">Clothes</th>
               <th className="px-5 py-4">Count</th>
@@ -24,10 +24,10 @@ export const LaundryTable = ({ entries, showActions = false, onStatusChange, upd
               {showActions ? <th className="px-5 py-4">Update</th> : null}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white text-sm text-slate-700">
+          <tbody className="divide-y divide-slate-100 bg-white/95 text-sm text-slate-700 dark:divide-slate-800 dark:bg-slate-900/70 dark:text-slate-200">
             {entries.length ? (
               entries.map((entry) => (
-                <tr key={entry._id}>
+                <tr key={entry._id} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/70">
                   <td className="px-5 py-4">{formatDate(entry.submittedAt)}</td>
                   <td className="px-5 py-4">{entry.clothesDetails}</td>
                   <td className="px-5 py-4">{entry.count}</td>
@@ -41,7 +41,7 @@ export const LaundryTable = ({ entries, showActions = false, onStatusChange, upd
                         value={entry.status}
                         onChange={(event) => onStatusChange(entry._id, event.target.value)}
                         disabled={updatingId === entry._id}
-                        className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 outline-none transition focus:border-sky-400"
+                        className="w-full rounded-[14px] border border-slate-200 bg-white px-3 py-2 outline-none transition-colors focus:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-slate-500"
                       >
                         {statuses.map((status) => (
                           <option key={status} value={status}>
@@ -57,7 +57,7 @@ export const LaundryTable = ({ entries, showActions = false, onStatusChange, upd
               <tr>
                 <td
                   colSpan={showActions ? 6 : 5}
-                  className="px-5 py-8 text-center text-sm text-slate-500"
+                  className="px-5 py-10 text-center text-sm text-slate-500 dark:text-slate-400"
                 >
                   No laundry entries available yet.
                 </td>

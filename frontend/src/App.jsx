@@ -1,10 +1,14 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useAuth } from "./hooks/useAuth";
-import { AdminDashboard } from "./pages/AdminDashboard";
+import { AdminLaundryPage } from "./pages/AdminLaundryPage";
+import { AdminQueriesPage } from "./pages/AdminQueriesPage";
+import { AdminScannerPage } from "./pages/AdminScannerPage";
 import { LoginPage } from "./pages/LoginPage";
 import { SignupPage } from "./pages/SignupPage";
-import { StudentDashboard } from "./pages/StudentDashboard";
+import { StudentHistoryPage } from "./pages/StudentHistoryPage";
+import { StudentOverviewPage } from "./pages/StudentOverviewPage";
+import { StudentQueriesPage } from "./pages/StudentQueriesPage";
 
 const HomeRedirect = () => {
   const { user, loading } = useAuth();
@@ -17,7 +21,7 @@ const HomeRedirect = () => {
     return <Navigate to="/login" replace />;
   }
 
-  return <Navigate to={user.role === "admin" ? "/admin" : "/student"} replace />;
+  return <Navigate to={user.role === "admin" ? "/admin/scanner" : "/student/overview"} replace />;
 };
 
 export default function App() {
@@ -27,18 +31,50 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route
-        path="/student"
+        path="/student/overview"
         element={
           <ProtectedRoute roles={["student"]}>
-            <StudentDashboard />
+            <StudentOverviewPage />
           </ProtectedRoute>
         }
       />
       <Route
-        path="/admin"
+        path="/student/history"
+        element={
+          <ProtectedRoute roles={["student"]}>
+            <StudentHistoryPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/student/queries"
+        element={
+          <ProtectedRoute roles={["student"]}>
+            <StudentQueriesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/scanner"
         element={
           <ProtectedRoute roles={["admin"]}>
-            <AdminDashboard />
+            <AdminScannerPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/laundry"
+        element={
+          <ProtectedRoute roles={["admin"]}>
+            <AdminLaundryPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/queries"
+        element={
+          <ProtectedRoute roles={["admin"]}>
+            <AdminQueriesPage />
           </ProtectedRoute>
         }
       />
