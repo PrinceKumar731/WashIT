@@ -1,7 +1,7 @@
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export const apiRequest = async (path, options = {}) => {
-  const token = localStorage.getItem("laundry_token");
+  const token = sessionStorage.getItem("laundry_token");
 
   const response = await fetch(`${API_URL}${path}`, {
     headers: {

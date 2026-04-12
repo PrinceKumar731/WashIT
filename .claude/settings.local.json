@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)",
+      "WebFetch(domain:docs.google.com)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(python3 -c ':*)"
+    ]
+  }
+}

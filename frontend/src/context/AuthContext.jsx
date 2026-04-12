@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const bootstrap = async () => {
-      const token = localStorage.getItem("laundry_token");
+      const token = sessionStorage.getItem("laundry_token");
 
       if (!token) {
         setLoading(false);
@@ -20,8 +20,8 @@ export const AuthProvider = ({ children }) => {
         const data = await apiRequest("/auth/me");
         setUser(data.user);
       } catch (_error) {
-        localStorage.removeItem("laundry_token");
-        localStorage.removeItem("laundry_user");
+        sessionStorage.removeItem("laundry_token");
+        sessionStorage.removeItem("laundry_user");
       } finally {
         setLoading(false);
       }
@@ -31,8 +31,8 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const persistAuth = (payload) => {
-    localStorage.setItem("laundry_token", payload.token);
-    localStorage.setItem("laundry_user", JSON.stringify(payload.user));
+    sessionStorage.setItem("laundry_token", payload.token);
+    sessionStorage.setItem("laundry_user", JSON.stringify(payload.user));
     setUser(payload.user);
   };
 
@@ -57,8 +57,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    localStorage.removeItem("laundry_token");
-    localStorage.removeItem("laundry_user");
+    sessionStorage.removeItem("laundry_token");
+    sessionStorage.removeItem("laundry_user");
     setUser(null);
   };
 

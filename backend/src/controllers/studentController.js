@@ -1,24 +1,59 @@
-import { Laundry } from "../models/Laundry.js";
-import { Query } from "../models/Query.js";
-import { User } from "../models/User.js";
+import { supabase } from "../config/supabase.js";
+import { mapLaundry, mapQuery } from "../utils/mappers.js";
+
+const QUERY_WITH_LAUNDRY = `
+  *,
+  laundry:laundry_id (
+    id,
+    clothes_details,
+    status,
+    submitted_at
+  )
+`;
 
 export const getStudentByStudentId = async (req, res) => {
   try {
-    const student = await User.findOne({
-      studentId: req.params.studentId,
-      role: "student",
-    }).select("-password");
+    const { data: student } = await supabase
+      .from("users")
+      .select("id, name, email, role, student_id, admission_year, hostel, wing, room_no, floor")
+      .eq("student_id", req.params.studentId)
+      .eq("role", "student")
+      .single();
 
     if (!student) {
       return res.status(404).json({ message: "Student not found" });
     }
 
-    const laundry = await Laundry.find({ studentId: student._id }).sort({ submittedAt: -1 });
-    const queries = await Query.find({ studentId: student._id })
-      .populate("laundryId", "clothesDetails status submittedAt")
-      .sort({ createdAt: -1 });
+    const [{ data: laundry }, { data: queries }] = await Promise.all([
+      supabase
+        .from("laundry")
+        .select("*")
+        .eq("student_id", student.id)
+        .order("submitted_at", { ascending: false }),
+      supabase
+        .from("queries")
+        .select(QUERY_WITH_LAUNDRY)
+        .eq("student_id", student.id)
+        .order("created_at", { ascending: false }),
+    ]);
 
-    return res.json({ student, laundry, queries });
+    return res.json({
+      student: {
+        _id: student.id,
+        id: student.id,
+        name: student.name,
+        email: student.email,
+        role: student.role,
+        studentId: student.student_id,
+        admissionYear: student.admission_year,
+        hostel: student.hostel,
+        wing: student.wing,
+        roomNo: student.room_no,
+        floor: student.floor,
+      },
+      laundry: (laundry || []).map(mapLaundry),
+      queries: (queries || []).map(mapQuery),
+    });
   } catch (error) {
     return res.status(500).json({ message: error.message || "Could not fetch student" });
   }
@@ -26,15 +61,23 @@ export const getStudentByStudentId = async (req, res) => {
 
 export const getStudentDashboard = async (req, res) => {
   try {
-    const laundry = await Laundry.find({ studentId: req.user._id }).sort({ submittedAt: -1 });
-    const queries = await Query.find({ studentId: req.user._id })
-      .populate("laundryId", "clothesDetails status submittedAt")
-      .sort({ createdAt: -1 });
+    const [{ data: laundry }, { data: queries }] = await Promise.all([
+      supabase
+        .from("laundry")
+        .select("*")
+        .eq("student_id", req.user.id)
+        .order("submitted_at", { ascending: false }),
+      supabase
+        .from("queries")
+        .select(QUERY_WITH_LAUNDRY)
+        .eq("student_id", req.user.id)
+        .order("created_at", { ascending: false }),
+    ]);
 
     return res.json({
       student: req.user,
-      laundry,
-      queries,
+      laundry: (laundry || []).map(mapLaundry),
+      queries: (queries || []).map(mapQuery),
     });
   } catch (error) {
     return res.status(500).json({ message: error.message || "Could not fetch dashboard" });

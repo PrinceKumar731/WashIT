@@ -3,8 +3,7 @@
 
 :root {
   color: #111827;
-  background: #f6f7f9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -16,21 +15,33 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(186, 200, 219, 0.22), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(222, 226, 235, 0.26), transparent 24%),
-    linear-gradient(180deg, #f8fafc 0%, #f3f5f8 100%);
+  background: #f3f4f6;
 }
 
 .dark body {
-  background:
-    radial-gradient(circle at top left, rgba(71, 85, 105, 0.18), transparent 26%),
-    radial-gradient(circle at bottom right, rgba(51, 65, 85, 0.16), transparent 22%),
-    linear-gradient(180deg, #020617 0%, #0b1220 100%);
+  background: #060b18;
 }
 
 * {
   box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 99px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #374151;
 }
 
 #student-qr-reader {
@@ -40,13 +51,13 @@ body {
 #student-qr-reader video {
   width: 100% !important;
   height: auto !important;
-  border-radius: 1rem;
+  border-radius: 0.75rem;
 }
 
 #student-qr-reader__scan_region {
   min-height: 280px;
   background: #ffffff;
-  border-radius: 1rem;
+  border-radius: 0.75rem;
 }
 
 .dark #student-qr-reader__scan_region {

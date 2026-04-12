@@ -39,76 +39,85 @@ export const LoginPage = () => {
     }
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-violet-500 dark:focus:ring-violet-900/30";
+
   return (
     <AuthShell
       title="Welcome back"
       footer={
         <>
           Don&apos;t have an account?{" "}
-          <Link className="font-medium text-sky-600 dark:text-sky-300" to="/signup">
+          <Link className="font-semibold text-violet-600 hover:text-violet-700 dark:text-violet-400" to="/signup">
             Create one
           </Link>
         </>
       }
     >
       <form className="space-y-5" onSubmit={handleSubmit}>
+        {/* Role toggle */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">Login as</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Login as</label>
           <div className="grid grid-cols-2 gap-3">
             {["student", "admin"].map((role) => (
               <button
                 key={role}
                 type="button"
                 onClick={() => setForm((prev) => ({ ...prev, role }))}
-                className={`rounded-[18px] border px-4 py-3 text-sm font-semibold transition-colors ${
+                className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-all capitalize ${
                   form.role === role
-                    ? "border-slate-900 bg-slate-900 text-white dark:border-slate-200 dark:bg-slate-100 dark:text-slate-900"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                    ? "border-violet-600 bg-violet-600 text-white shadow-md shadow-violet-200 dark:shadow-violet-900/30"
+                    : "border-gray-200 bg-white text-gray-600 hover:border-violet-300 hover:bg-violet-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-violet-700"
                 }`}
               >
-                {role === "student" ? "Student" : "Admin"}
+                {role}
               </button>
             ))}
           </div>
         </div>
+
+        {/* Email */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">Email</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Email</label>
           <input
             name="email"
             type="email"
             required
             value={form.email}
             onChange={handleChange}
-            className="w-full rounded-[18px] border border-slate-200 bg-white px-4 py-3 outline-none transition-colors focus:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-slate-500"
+            placeholder="you@example.com"
+            className={inputClass}
           />
         </div>
+
+        {/* Password */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-200">Password</label>
+          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Password</label>
           <input
             name="password"
             type="password"
             required
             value={form.password}
             onChange={handleChange}
-            className="w-full rounded-[18px] border border-slate-200 bg-white px-4 py-3 outline-none transition-colors focus:border-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-slate-500"
+            placeholder="••••••••"
+            className={inputClass}
           />
         </div>
-        {form.role === "student" ? (
-          <div className="rounded-[18px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            Student login opens Overview, History, and Query pages.
+
+        {/* Error */}
+        {error ? (
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-800/40 dark:bg-rose-900/20 dark:text-rose-300">
+            {error}
           </div>
-        ) : (
-          <div className="rounded-[18px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-            Admin login opens Scanner, Laundry, and Query desk pages.
-          </div>
-        )}
-        {error ? <p className="text-sm text-rose-600 dark:text-rose-300">{error}</p> : null}
+        ) : null}
+
+        {/* Submit */}
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-[18px] bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+          className="w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-violet-200 transition-all hover:bg-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:shadow-violet-900/30"
         >
-          {loading ? "Signing in..." : `Login as ${form.role === "student" ? "Student" : "Admin"}`}
+          {loading ? "Signing in…" : `Login as ${form.role === "student" ? "Student" : "Admin"}`}
         </button>
       </form>
     </AuthShell>

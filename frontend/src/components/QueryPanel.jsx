@@ -1,85 +1,98 @@
 const queryStatusStyles = {
-  Open: "bg-rose-50 text-rose-700 ring-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-800/60",
-  Reviewing: "bg-amber-50 text-amber-700 ring-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-800/60",
-  Resolved: "bg-emerald-50 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-800/60",
+  Open: {
+    wrap: "bg-rose-100 text-rose-700 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-800/40",
+    dot: "bg-rose-500",
+  },
+  Reviewing: {
+    wrap: "bg-amber-100 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-800/40",
+    dot: "bg-amber-500",
+  },
+  Resolved: {
+    wrap: "bg-emerald-100 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-800/40",
+    dot: "bg-emerald-500",
+  },
 };
 
-export const QueryPanel = ({
-  queries,
-  editable = false,
-  onStatusChange,
-  updatingId,
-}) => (
-  <div className="rounded-[24px] border border-slate-200/80 bg-white/92 p-6 shadow-[0_10px_30px_rgba(15,23,42,0.05)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/82 dark:shadow-[0_10px_30px_rgba(2,6,23,0.32)]">
-    <div className="mb-6 flex items-center justify-between gap-3">
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-          Missing Clothes Queries
-        </p>
-        <h3 className="mt-2 text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-          Reported issues and follow-ups
-        </h3>
+export const QueryPanel = ({ queries, editable = false, onStatusChange, updatingId }) => (
+  <div className="rounded-2xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden flex flex-col h-full">
+    {/* Header */}
+    <div className="px-6 py-4 border-b border-gray-100 dark:border-slate-800 flex items-center justify-between shrink-0">
+      <div className="flex items-center gap-3">
+        <div className="h-9 w-9 rounded-xl bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-violet-600 dark:text-violet-400">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white">Missing Clothes Queries</h3>
       </div>
-      <div className="rounded-[18px] bg-slate-50 px-4 py-3 text-right dark:bg-slate-800">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Total</p>
-        <p className="text-2xl font-semibold text-slate-900 dark:text-white">{queries.length}</p>
+      <div className="h-7 min-w-[28px] rounded-full bg-violet-100 dark:bg-violet-900/30 px-2.5 flex items-center justify-center">
+        <span className="text-xs font-bold text-violet-700 dark:text-violet-300">{queries.length}</span>
       </div>
     </div>
 
-    <div className="space-y-4">
+    {/* Content */}
+    <div className="p-5 space-y-3 flex-1 overflow-y-auto">
       {queries.length ? (
-        queries.map((query) => (
-          <article
-            key={query._id}
-            className="rounded-[20px] border border-slate-200 bg-slate-50/80 p-5 dark:border-slate-800 dark:bg-slate-800/80"
-          >
-            <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <h4 className="text-base font-semibold text-slate-900 dark:text-white">{query.subject}</h4>
-                  <span
-                    className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${
-                      queryStatusStyles[query.status]
-                    }`}
-                  >
-                    {query.status}
-                  </span>
+        queries.map((query) => {
+          const style = queryStatusStyles[query.status] || queryStatusStyles.Open;
+          return (
+            <article
+              key={query._id}
+              className="rounded-xl border border-gray-100 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-800/50 p-4"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white">{query.subject}</h4>
+                    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${style.wrap}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
+                      {query.status}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-600 dark:text-slate-300 leading-relaxed">{query.description}</p>
+                  {query.laundryId ? (
+                    <p className="mt-2 text-xs font-medium text-gray-400 dark:text-slate-500 uppercase tracking-wide">
+                      Linked: {query.laundryId.clothesDetails}
+                    </p>
+                  ) : null}
                 </div>
-                <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{query.description}</p>
-                {query.laundryId ? (
-                  <p className="mt-3 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                    Linked item: {query.laundryId.clothesDetails}
-                  </p>
-                ) : null}
-              </div>
 
-              <div className="min-w-[180px]">
-                <p className="text-xs uppercase tracking-wide text-slate-400 dark:text-slate-500">
-                  {new Date(query.createdAt).toLocaleDateString("en-IN", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  })}
-                </p>
-                {editable ? (
-                  <select
-                    value={query.status}
-                    onChange={(event) => onStatusChange(query._id, event.target.value)}
-                    disabled={updatingId === query._id}
-                    className="mt-3 w-full rounded-[14px] border border-slate-200 bg-white px-3 py-2 text-sm outline-none transition-colors focus:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-500"
-                  >
-                    <option value="Open">Open</option>
-                    <option value="Reviewing">Reviewing</option>
-                    <option value="Resolved">Resolved</option>
-                  </select>
-                ) : null}
+                <div className="sm:ml-4 sm:shrink-0 sm:min-w-[160px]">
+                  <p className="text-xs text-gray-400 dark:text-slate-500 mb-2">
+                    {new Date(query.createdAt).toLocaleDateString("en-IN", {
+                      day: "2-digit",
+                      month: "short",
+                      year: "numeric",
+                    })}
+                  </p>
+                  {editable ? (
+                    <select
+                      value={query.status}
+                      onChange={(event) => onStatusChange(query._id, event.target.value)}
+                      disabled={updatingId === query._id}
+                      className="w-full rounded-lg border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm text-gray-700 dark:text-slate-100 outline-none transition-all focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:focus:border-violet-500 dark:focus:ring-violet-900/30 disabled:opacity-60"
+                    >
+                      <option value="Open">Open</option>
+                      <option value="Reviewing">Reviewing</option>
+                      <option value="Resolved">Resolved</option>
+                    </select>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          </article>
-        ))
+            </article>
+          );
+        })
       ) : (
-        <div className="rounded-3xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400">
-          No missing-clothes queries have been raised yet.
+        <div className="flex flex-col items-center gap-3 py-10">
+          <div className="h-12 w-12 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 text-gray-400 dark:text-slate-500">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div className="text-center">
+            <p className="text-sm font-medium text-gray-700 dark:text-slate-300">No queries yet</p>
+            <p className="text-xs text-gray-400 dark:text-slate-500 mt-0.5">Missing clothes queries will appear here.</p>
+          </div>
         </div>
       )}
     </div>

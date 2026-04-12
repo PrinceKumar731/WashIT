@@ -4,6 +4,7 @@ import authRoutes from "./routes/authRoutes.js";
 import studentRoutes from "./routes/studentRoutes.js";
 import laundryRoutes from "./routes/laundryRoutes.js";
 import queryRoutes from "./routes/queryRoutes.js";
+import lotsRoutes from "./routes/lotsRoutes.js";
 
 export const createApp = () => {
   const app = express();
@@ -23,6 +24,7 @@ export const createApp = () => {
   app.use("/api/students", studentRoutes);
   app.use("/api/laundry", laundryRoutes);
   app.use("/api/queries", queryRoutes);
+  app.use("/api/lots", lotsRoutes);
 
   app.use((err, _req, res, _next) => {
     console.error(err);
