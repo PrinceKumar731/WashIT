@@ -1,12 +1,12 @@
 import { supabase } from "../config/supabase.js";
 import { mapLaundry } from "../utils/mappers.js";
 
-const allowedStatuses = ["Pending", "Washing", "Ready", "Collected"];
+const allowedStatuses = ["Collected", "Washing", "Ready", "Delivered"];
 const statusFlow = {
-  Pending: "Washing",
+  Collected: "Washing",
   Washing: "Ready",
-  Ready: "Collected",
-  Collected: null,
+  Ready: "Delivered",
+  Delivered: null,
 };
 
 export const addLaundryEntry = async (req, res) => {
@@ -91,7 +91,7 @@ export const updateLaundryStatus = async (req, res) => {
       return res.status(400).json({
         message: nextAllowedStatus
           ? `Status can only move from ${laundry.status} to ${nextAllowedStatus}`
-          : "Collected items cannot be updated further",
+          : "Delivered items cannot be updated further",
       });
     }
 

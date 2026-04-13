@@ -1,5 +1,9 @@
 const statusStyles = {
-  Pending: {
+  Submitted: {
+    wrap: "bg-amber-100 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-800/40",
+    dot: "bg-amber-500",
+  },
+  Collected: {
     wrap: "bg-amber-100 text-amber-700 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-800/40",
     dot: "bg-amber-500",
   },
@@ -11,14 +15,14 @@ const statusStyles = {
     wrap: "bg-emerald-100 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-800/40",
     dot: "bg-emerald-500",
   },
-  Collected: {
+  Delivered: {
     wrap: "bg-gray-100 text-gray-600 ring-gray-200 dark:bg-slate-700/60 dark:text-slate-300 dark:ring-slate-600/50",
     dot: "bg-gray-400 dark:bg-slate-400",
   },
 };
 
 export const StatusBadge = ({ status }) => {
-  const styles = statusStyles[status] || statusStyles.Collected;
+  const styles = statusStyles[status] || statusStyles.Delivered;
 
   return (
     <span

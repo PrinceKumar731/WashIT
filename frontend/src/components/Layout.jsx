@@ -64,8 +64,8 @@ export const Layout = ({ title, subtitle, navItems = [], children }) => {
     ? user.name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase()
     : "??";
 
-  const sidebarW = collapsed ? "w-[64px]" : "w-[220px]";
-  const mainML   = collapsed ? "md:ml-[64px]" : "md:ml-[220px]";
+  const sidebarW = collapsed ? "w-[64px]" : "w-[260px]";
+  const mainML   = collapsed ? "md:ml-[64px]" : "md:ml-[260px]";
 
   return (
     <div className="flex min-h-screen bg-gray-100 dark:bg-slate-950">

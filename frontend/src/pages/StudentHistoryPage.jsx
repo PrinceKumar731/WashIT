@@ -11,11 +11,11 @@ const studentNav = [
 ];
 
 const STATUS_TABS = [
-  { key: "All",       label: "All",       bg: "bg-violet-500", light: "bg-violet-50 border-violet-200 text-violet-700 dark:bg-violet-900/20 dark:border-violet-700 dark:text-violet-300" },
-  { key: "Pending",   label: "Pending",   bg: "bg-amber-500",  light: "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-700 dark:text-amber-300" },
-  { key: "Washing",   label: "Washing",   bg: "bg-sky-500",    light: "bg-sky-50 border-sky-200 text-sky-700 dark:bg-sky-900/20 dark:border-sky-700 dark:text-sky-300" },
+  { key: "All",       label: "All",       bg: "bg-violet-500",  light: "bg-violet-50 border-violet-200 text-violet-700 dark:bg-violet-900/20 dark:border-violet-700 dark:text-violet-300" },
+  { key: "Collected", label: "Submitted", bg: "bg-amber-500",   light: "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-700 dark:text-amber-300" },
+  { key: "Washing",   label: "Washing",   bg: "bg-sky-500",     light: "bg-sky-50 border-sky-200 text-sky-700 dark:bg-sky-900/20 dark:border-sky-700 dark:text-sky-300" },
   { key: "Ready",     label: "Ready",     bg: "bg-emerald-500", light: "bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-900/20 dark:border-emerald-700 dark:text-emerald-300" },
-  { key: "Collected", label: "Collected", bg: "bg-gray-400",   light: "bg-gray-50 border-gray-200 text-gray-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300" },
+  { key: "Delivered", label: "Delivered", bg: "bg-gray-400",    light: "bg-gray-50 border-gray-200 text-gray-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300" },
 ];
 
 export const StudentHistoryPage = () => {
@@ -23,7 +23,7 @@ export const StudentHistoryPage = () => {
   const [activeFilter, setActiveFilter] = useState("All");
 
   const statusCounts = useMemo(() => {
-    const counts = { Pending: 0, Washing: 0, Ready: 0, Collected: 0 };
+    const counts = { Collected: 0, Washing: 0, Ready: 0, Delivered: 0 };
     dashboard.laundry.forEach((e) => {
       if (counts[e.status] !== undefined) counts[e.status]++;
     });
@@ -93,11 +93,11 @@ export const StudentHistoryPage = () => {
               <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
             </svg>
           </div>
-          <p className="text-base font-semibold text-gray-900 dark:text-white">Pending → Washing → Ready → Collected</p>
+          <p className="text-base font-semibold text-gray-900 dark:text-white">Submitted → Washing → Ready → Delivered</p>
         </div>
         <div className="ml-auto text-sm text-gray-500 dark:text-slate-400">
           Showing <span className="font-bold text-gray-900 dark:text-white">{filteredEntries.length}</span>
-          {activeFilter !== "All" && ` ${activeFilter}`} of {total} entries
+          {activeFilter !== "All" && ` ${STATUS_TABS.find((t) => t.key === activeFilter)?.label ?? activeFilter}`} of {total} entries
         </div>
       </div>
 

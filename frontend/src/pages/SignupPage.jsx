@@ -51,7 +51,7 @@ export const SignupPage = () => {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-violet-500 dark:focus:ring-violet-900/30";
+    "w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-violet-500 dark:focus:ring-violet-900/30";
 
   return (
     <AuthShell
@@ -65,17 +65,17 @@ export const SignupPage = () => {
         </>
       }
     >
-      <form className="space-y-5" onSubmit={handleSubmit}>
+      <form className="space-y-3.5" onSubmit={handleSubmit}>
         {/* Role toggle */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Register as</label>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Register as</label>
           <div className="grid grid-cols-2 gap-3">
             {["student", "admin"].map((role) => (
               <button
                 key={role}
                 type="button"
                 onClick={() => setForm((prev) => ({ ...prev, role }))}
-                className={`rounded-xl border px-4 py-3 text-sm font-semibold transition-all capitalize ${
+                className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all capitalize ${
                   form.role === role
                     ? "border-violet-600 bg-violet-600 text-white shadow-md shadow-violet-200 dark:shadow-violet-900/30"
                     : "border-gray-200 bg-white text-gray-600 hover:border-violet-300 hover:bg-violet-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-violet-700"
@@ -87,36 +87,36 @@ export const SignupPage = () => {
           </div>
         </div>
 
-        {/* Full name */}
-        <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Full name</label>
-          <input
-            name="name"
-            required
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Your full name"
-            className={inputClass}
-          />
-        </div>
-
-        {/* Email */}
-        <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Email</label>
-          <input
-            name="email"
-            type="email"
-            required
-            value={form.email}
-            onChange={handleChange}
-            placeholder="you@example.com"
-            className={inputClass}
-          />
+        {/* Full name + Email */}
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Full name</label>
+            <input
+              name="name"
+              required
+              value={form.name}
+              onChange={handleChange}
+              placeholder="Your full name"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Email</label>
+            <input
+              name="email"
+              type="email"
+              required
+              value={form.email}
+              onChange={handleChange}
+              placeholder="you@example.com"
+              className={inputClass}
+            />
+          </div>
         </div>
 
         {/* Password */}
         <div>
-          <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Password</label>
+          <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Password</label>
           <input
             name="password"
             type="password"
@@ -135,7 +135,7 @@ export const SignupPage = () => {
             {/* Student ID + Admission year */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Student ID</label>
+                <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Student ID</label>
                 <input
                   name="studentId"
                   required
@@ -146,7 +146,7 @@ export const SignupPage = () => {
                 />
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Admission year</label>
+                <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Admission year</label>
                 <input
                   name="admissionYear"
                   type="number"
@@ -162,7 +162,7 @@ export const SignupPage = () => {
 
             {/* Hostel */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Hostel</label>
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Hostel</label>
               <select name="hostel" required value={form.hostel} onChange={handleChange} className={inputClass}>
                 <option value="">Select hostel</option>
                 <option value="Visvesvaraya">Visvesvaraya</option>
@@ -174,7 +174,7 @@ export const SignupPage = () => {
             {/* Wing + Room No */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Wing</label>
+                <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Wing</label>
                 <select name="wing" required value={form.wing} onChange={handleChange} className={inputClass}>
                   <option value="">Select</option>
                   {["A", "B", "C", "D"].map((w) => (
@@ -183,7 +183,7 @@ export const SignupPage = () => {
                 </select>
               </div>
               <div>
-                <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-slate-300">Room No</label>
+                <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-slate-300">Room No</label>
                 <input
                   name="roomNo"
                   required

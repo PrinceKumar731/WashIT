@@ -54,7 +54,7 @@ export const useAdminSelectedStudent = () => {
       entries: laundryEntries.length,
       ready: laundryEntries.filter((entry) => entry.status === "Ready").length,
       activeQueries: queries.filter((query) => query.status !== "Resolved").length,
-      collected: laundryEntries.filter((entry) => entry.status === "Collected").length,
+      delivered: laundryEntries.filter((entry) => entry.status === "Delivered").length,
     }),
     [laundryEntries, queries]
   );

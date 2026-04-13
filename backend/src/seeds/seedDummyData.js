@@ -62,7 +62,7 @@ const laundrySeedByStudentId = {
     {
       clothesDetails: "2 shirts, 1 jeans, 1 bedsheet",
       count: 4,
-      status: "Pending",
+      status: "Collected",
       submittedAt: "2026-03-18T10:00:00.000Z",
       deliveryDate: "2026-03-24T00:00:00.000Z",
     },
@@ -85,7 +85,7 @@ const laundrySeedByStudentId = {
     {
       clothesDetails: "1 hoodie, 2 track pants",
       count: 3,
-      status: "Collected",
+      status: "Delivered",
       submittedAt: "2026-03-10T08:45:00.000Z",
       deliveryDate: "2026-03-14T00:00:00.000Z",
     },
@@ -101,7 +101,7 @@ const laundrySeedByStudentId = {
     {
       clothesDetails: "2 t-shirts, 1 shorts, 1 towel",
       count: 4,
-      status: "Pending",
+      status: "Collected",
       submittedAt: "2026-03-21T13:00:00.000Z",
       deliveryDate: "2026-03-27T00:00:00.000Z",
     },
@@ -117,7 +117,7 @@ const laundrySeedByStudentId = {
     {
       clothesDetails: "2 tops, 2 jeans",
       count: 4,
-      status: "Collected",
+      status: "Delivered",
       submittedAt: "2026-03-08T15:40:00.000Z",
       deliveryDate: "2026-03-13T00:00:00.000Z",
     },

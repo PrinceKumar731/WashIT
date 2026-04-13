@@ -10,25 +10,25 @@ const adminNav = [
 ];
 
 const STATUS_TABS = [
-  { key: "Pending",   label: "Pending",   color: "bg-amber-500",   pill: "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-700 dark:text-amber-300",   activePill: "bg-amber-500 text-white border-amber-500",   badge: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",   btnNext: "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/20 dark:border-amber-700 dark:text-amber-300 dark:hover:bg-amber-900/40" },
+  { key: "Collected", label: "Collected", color: "bg-amber-500",   pill: "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-700 dark:text-amber-300",   activePill: "bg-amber-500 text-white border-amber-500",   badge: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",   btnNext: "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/20 dark:border-amber-700 dark:text-amber-300 dark:hover:bg-amber-900/40" },
   { key: "Washing",   label: "Washing",   color: "bg-sky-500",     pill: "bg-sky-50 border-sky-200 text-sky-700 dark:bg-sky-900/20 dark:border-sky-700 dark:text-sky-300",               activePill: "bg-sky-500 text-white border-sky-500",       badge: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300",           btnNext: "bg-sky-50 border-sky-200 text-sky-700 hover:bg-sky-100 dark:bg-sky-900/20 dark:border-sky-700 dark:text-sky-300 dark:hover:bg-sky-900/40" },
   { key: "Ready",     label: "Ready",     color: "bg-emerald-500", pill: "bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-900/20 dark:border-emerald-700 dark:text-emerald-300", activePill: "bg-emerald-500 text-white border-emerald-500", badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300", btnNext: "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/20 dark:border-emerald-700 dark:text-emerald-300 dark:hover:bg-emerald-900/40" },
-  { key: "Collected", label: "Collected", color: "bg-gray-400",    pill: "bg-gray-50 border-gray-200 text-gray-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300",     activePill: "bg-gray-500 text-white border-gray-500",     badge: "bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300",       btnNext: null },
+  { key: "Delivered", label: "Delivered", color: "bg-gray-400",    pill: "bg-gray-50 border-gray-200 text-gray-600 dark:bg-slate-800/60 dark:border-slate-700 dark:text-slate-300",     activePill: "bg-gray-500 text-white border-gray-500",     badge: "bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-300",       btnNext: null },
 ];
 
-const statusFlow  = { Pending: "Washing", Washing: "Ready", Ready: "Collected", Collected: null };
+const statusFlow  = { Collected: "Washing", Washing: "Ready", Ready: "Delivered", Delivered: null };
 const floorLabel  = (f) => (f === 0 ? "Ground" : `Floor ${f}`);
 const formatDate  = (d) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 
 export const AdminLaundryPage = () => {
   const { lots, loading, error, setError, advanceLot, fetchLotEntries } = useAdminLots();
-  const [activeTab, setActiveTab]     = useState("Pending");
+  const [activeTab, setActiveTab]     = useState("Collected");
   const [advancingId, setAdvancingId] = useState("");
   const [expandedId, setExpandedId]   = useState(null);
   const [entriesMap, setEntriesMap]   = useState({});
 
   const counts = useMemo(() => {
-    const c = { Pending: 0, Washing: 0, Ready: 0, Collected: 0 };
+    const c = { Collected: 0, Washing: 0, Ready: 0, Delivered: 0 };
     lots.forEach((l) => { if (c[l.status] !== undefined) c[l.status]++; });
     return c;
   }, [lots]);

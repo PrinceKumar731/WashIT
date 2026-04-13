@@ -8,7 +8,7 @@ const formatDate = (date) =>
   });
 
 export const LaundryTable = ({ entries, showActions = false, onStatusChange, updatingId }) => {
-  const statuses = ["Pending", "Washing", "Ready", "Collected"];
+  const statuses = ["Collected", "Washing", "Ready", "Delivered"];
 
   return (
     <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
@@ -40,7 +40,7 @@ export const LaundryTable = ({ entries, showActions = false, onStatusChange, upd
                     </span>
                   </td>
                   <td className="px-5 py-4">
-                    <StatusBadge status={entry.status} />
+                    <StatusBadge status={entry.status === "Collected" ? "Submitted" : entry.status} />
                   </td>
                   <td className="px-5 py-4 whitespace-nowrap text-gray-500 dark:text-slate-400 text-xs">
                     {formatDate(entry.deliveryDate)}

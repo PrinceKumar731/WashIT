@@ -2,10 +2,10 @@ import { supabase } from "../config/supabase.js";
 import { mapLaundry } from "../utils/mappers.js";
 
 const statusFlow = {
-  Pending: "Washing",
+  Collected: "Washing",
   Washing: "Ready",
-  Ready: "Collected",
-  Collected: null,
+  Ready: "Delivered",
+  Delivered: null,
 };
 
 // POST /api/lots
@@ -138,7 +138,7 @@ export const getLotById = async (req, res) => {
 export const updateLotStatus = async (req, res) => {
   try {
     const { status } = req.body;
-    const allowed = ["Pending", "Washing", "Ready", "Collected"];
+    const allowed = ["Collected", "Washing", "Ready", "Delivered"];
 
     if (!allowed.includes(status)) {
       return res.status(400).json({ message: "Invalid status" });
@@ -159,7 +159,7 @@ export const updateLotStatus = async (req, res) => {
       return res.status(400).json({
         message: next
           ? `Status can only move from ${lot.status} to ${next}`
-          : "Collected lots cannot be updated further",
+          : "Delivered lots cannot be updated further",
       });
     }
 

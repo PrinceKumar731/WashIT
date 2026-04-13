@@ -44,7 +44,7 @@ export const useStudentDashboard = () => {
     const entries = dashboard.laundry;
     return {
       total: entries.length,
-      active: entries.filter((item) => item.status !== "Collected").length,
+      active: entries.filter((item) => item.status !== "Delivered").length,
       ready: entries.filter((item) => item.status === "Ready").length,
       queries: dashboard.queries.length,
     };

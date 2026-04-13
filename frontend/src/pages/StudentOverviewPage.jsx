@@ -37,7 +37,7 @@ export const StudentOverviewPage = () => {
   const latestEntries = useMemo(() => dashboard.laundry.slice(0, 3), [dashboard.laundry]);
 
   const statusCounts = useMemo(() => {
-    const counts = { Pending: 0, Washing: 0, Ready: 0, Collected: 0 };
+    const counts = { Collected: 0, Washing: 0, Ready: 0, Delivered: 0 };
     dashboard.laundry.forEach((e) => { if (counts[e.status] !== undefined) counts[e.status]++; });
     return counts;
   }, [dashboard.laundry]);
@@ -132,7 +132,7 @@ export const StudentOverviewPage = () => {
                             {entry.count} item{entry.count !== 1 ? "s" : ""}
                           </p>
                         </div>
-                        <StatusBadge status={entry.status} />
+                        <StatusBadge status={entry.status === "Collected" ? "Submitted" : entry.status} />
                       </div>
                     ))
                   ) : (

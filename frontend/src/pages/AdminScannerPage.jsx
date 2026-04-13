@@ -13,7 +13,7 @@ const adminNav = [
 
 const CLOTHES_ITEMS = ["Shirt", "Trouser", "T-Shirt", "Shorts", "Bedsheet", "Towel"];
 const EMPTY_CLOTHES = Object.fromEntries(CLOTHES_ITEMS.map((i) => [i, 0]));
-const statusFlow = { Pending: "Washing", Washing: "Ready", Ready: "Collected" };
+const statusFlow = { Collected: "Washing", Washing: "Ready", Ready: "Delivered" };
 
 const floorLabel = (f) => (f === 0 ? "Ground Floor" : `Floor ${f}`);
 
